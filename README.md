@@ -71,14 +71,14 @@ ComputerUse-DSH/
 
 - Windows 10/11 x64
 - Python 3.9 或更高版本
-- Node.js 22.19 或更高版本
+- 插件由 DSH 桌面版内置的 JavaScript 运行时加载。Windows 上的系统 Node.js 版本仅影响通过系统命令运行的开发脚本。
 - 已验证宿主：DSH 0.2.2-rc.1 至 rc.3。2.2.1 在 RC3 桌面配置验证了历史精简与回放。
 
 从 1.1.0 起，安装和更新插件只涉及 DSH 用户 profile。DSH 更新替换 `app.asar` 时，插件通过宿主的工具、附件和客户端插槽接口重新加载。
 
 ## 安装
 
-可以通过 `npm run manage-install` 预演安装、升级或更新后的修复。准备 Python 环境后，按[安装说明](docs/INSTALL.md)指定 DSH Profile、运行目录和 Python 解释器。
+用 `.\scripts\manage-install.ps1` 预演安装、升级或修复。脚本按绝对路径调用 DSH 自带的运行时，可在未安装系统 Node.js 或 npm 的 Windows 上使用。准备 Python 环境后，按[安装说明](docs/INSTALL.md)指定 DSH Profile、运行目录和 Python 解释器。
 
 当前提供面向熟悉 DSH profile 的手动安装方式。安装前请退出 DSH，并备份桌面 profile 的 `package.json` 和同名旧插件目录。
 

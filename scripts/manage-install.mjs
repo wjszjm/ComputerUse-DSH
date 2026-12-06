@@ -142,11 +142,6 @@ function checkPython(python) {
   if (clean.status !== 0) fail('python_environment_unavailable');
 }
 
-function checkNode() {
-  const [major,minor] = process.versions.node.split('.').map(Number);
-  if (major < 22 || (major === 22 && minor < 19)) fail('node_version_unsupported');
-}
-
 function requireDesktopStopped() {
   if (process.platform !== 'win32') fail('windows_required');
   const shell = path.join(process.env.SystemRoot || 'C:\\Windows','System32','WindowsPowerShell','v1.0','powershell.exe');
@@ -364,7 +359,6 @@ function replaceFile(file,data,stage) {
 }
 
 function run() {
-  checkNode();
   const {values} = parseArgs({options:{
     mode:{type:'string'},profile:{type:'string'},runtime:{type:'string'},source:{type:'string'},
     python:{type:'string'},apply:{type:'boolean'},

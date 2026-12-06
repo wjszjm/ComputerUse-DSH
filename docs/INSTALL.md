@@ -4,16 +4,16 @@ ComputerUse-DSH installs in the user profile and uses the host's tool, attachmen
 
 ## Install, upgrade, or repair
 
-Run from the repository with Node 22.19 or newer. Use the active DSH profile and a dedicated writable runtime directory outside the profile and plugin package. Create that runtime directory before running the command.
+Run from the repository in PowerShell. The launcher uses DSH's bundled runtime by absolute path, so it works on Windows without a separate Node.js or npm installation. If the runtime has yet to be extracted to your DSH user directory, supply `-DshInstallDir "<DeepSeek Harness installation directory>"`. Use the active DSH profile and create a dedicated writable runtime directory outside the profile and plugin package before running the command.
 
 ```powershell
-npm run manage-install -- --mode install --profile "<profile-directory>" --runtime "<runtime-directory>" --python "<venv-python.exe>"
+.\scripts\manage-install.ps1 -Mode install -ProfileDir "<profile-directory>" -RuntimeDir "<runtime-directory>" -PythonPath "<venv-python.exe>"
 ```
 
-The command previews changes by default. Add `--apply` after exiting DSH through its application menu. Install checks the prepared Python environment and creates a read-only configuration. If the repository's `.venv` exists, the installer can use its interpreter. Use `--source` when the profile's existing `file:` dependency points to another local package directory, and update that source first.
+The command previews changes by default. Add `-Apply` after exiting DSH through its application menu. Install checks the prepared Python environment and creates a read-only configuration. If the repository's `.venv` exists, the installer can use its interpreter. Use `-SourceDir` when the profile's existing `file:` dependency points to another local package directory, and update that source first.
 
-- Use `--mode upgrade` to update an existing package and keep its installed settings. The 2.3.4 release ships Node plugin 2.3.4 and Python backend 2.3.3. Unpack the Node `.tgz` and point `--source` at its `package` directory for a new install. For an existing `file:` dependency, back up the referenced directory, refresh its contents from the new package, and pass that same directory as `--source`. Install the Windows `.whl` into a dedicated virtual environment with `python -m pip install <path-to-wheel>` and pass that interpreter as `--python`. If the DSH profile overrides the interpreter, update its override too.
-- Use `--mode repair` to restore missing bundle registration, the local dependency, plugin files, and the last saved plugin patch and runtime `config.json`. Keep the runtime directory and use the source version that matches the installed package. A repair cannot reconstruct settings that were never saved.
+- Use `-Mode upgrade` to update an existing package and keep its installed settings. The 2.3.4 release ships Node plugin 2.3.4 and Python backend 2.3.3. Unpack the Node `.tgz` and point `-SourceDir` at its `package` directory for a new install. For an existing `file:` dependency, back up the referenced directory, refresh its contents from the new package, and pass that same directory as `-SourceDir`. Install the Windows `.whl` into a dedicated virtual environment with `python -m pip install <path-to-wheel>` and pass that interpreter as `-PythonPath`. If the DSH profile overrides the interpreter, update its override too.
+- Use `-Mode repair` to restore missing bundle registration, the local dependency, plugin files, and the last saved plugin patch and runtime `config.json`. Keep the runtime directory and use the source version that matches the installed package. A repair cannot reconstruct settings that were never saved.
 - If the write or offline verification fails, the command restores the affected profile manifest, plugin directory, and any settings files it changed. If recovery itself fails, it leaves its staging directory for recovery.
 
 The command verifies the installed files and profile entries before returning. Start DSH and run the version check below to confirm the active profile loaded the intended package. The settings copy is local and can contain absolute paths.
@@ -44,7 +44,13 @@ Update any local package source referenced by the profile's `file:` dependency a
 
 ## Checking the installation
 
-From the plugin directory, run `node lib/check-install.js --profile <profile-directory> --status <statusPath>`. The command reads the profile, the installed package, the local `file:` package if configured, and the existing status snapshot. It exits with 1 for a reported discrepancy and 2 for invalid arguments. Older status snapshots appear as `runtime_unversioned`. A process existence check helps detect stale snapshots. The Python version comes from the last handshake, and the tool catalog is checked independently of version equality.
+From the repository, run:
+
+```powershell
+.\scripts\manage-install.ps1 -Mode check -ProfileDir "<profile-directory>" -StatusPath "<statusPath>"
+```
+
+The command reads the profile, the installed package, the local `file:` package if configured, and the existing status snapshot. It exits with 1 for a reported discrepancy and 2 for invalid arguments. Older status snapshots appear as `runtime_unversioned`. A process existence check helps detect stale snapshots. The Python version comes from the last handshake, and the tool catalog is checked independently of version equality.
 
 ## Rollback
 
